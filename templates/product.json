@@ -20,6 +20,13 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "custom_liquid_rjm7Cp": {
+          "type": "custom_liquid",
+          "name": "Black Friday 2026",
+          "settings": {
+            "custom_liquid": "<p style=\"margin: 8px 0; padding: 10px 12px; background: #21472D; color: #F9F2E8; font-size: 13px; line-height: 1.4; text-align: center;\">Hurry! Green Friday Ends Sunday, 11/29: <strong>20% Off + Free Gifts!</strong> Discount/Gifts at checkout.</p>"
+          }
+        },
         "title": {
           "type": "title",
           "settings": {}
@@ -194,6 +201,7 @@
         }
       },
       "block_order": [
+        "custom_liquid_rjm7Cp",
         "title",
         "6cec8e15-6f0b-42e3-ab3f-9bf022206d45",
         "clinical_choice_nzbtiK",
