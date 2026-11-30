@@ -23,6 +23,7 @@
         "custom_liquid_rjm7Cp": {
           "type": "custom_liquid",
           "name": "Black Friday 2026",
+          "disabled": true,
           "settings": {
             "custom_liquid": "<p style=\"margin: 8px 0; padding: 10px 12px; background: #21472D; color: #F9F2E8; font-size: 13px; line-height: 1.4; text-align: center;\">Hurry! Green Friday Ends Sunday, 11/29: <strong>20% Off + Free Gifts!</strong> Discount taken at checkout.</p>"
           }
