@@ -14,13 +14,6 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
-        "announcement_9tmYP6": {
-          "type": "announcement",
-          "settings": {
-            "text": "Hurry! Cyber Monday Ends Monday, 11/30: 20% Off + 2 Free Oxy-Powder Samples",
-            "link": "shopify://pages/bfcm-2026"
-          }
-        },
         "announcement_bMCjXq": {
           "type": "announcement",
           "settings": {
@@ -45,7 +38,6 @@
         }
       },
       "block_order": [
-        "announcement_9tmYP6",
         "announcement_bMCjXq",
         "announcement_zDr4xD",
         "announcement_GGCHez"
