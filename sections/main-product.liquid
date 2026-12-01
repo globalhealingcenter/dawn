@@ -42,7 +42,7 @@
 <!-- PERCS ENGAGE: END -->
 
 {% comment %}
-  @change - to temporarily have both versions of tabs/accoridion live while we swap over 
+  @change - to temporarily have both versions of tabs/accoridion live while we swap over
   product by product
   @author - heraldo
 {% endcomment %}
@@ -171,10 +171,18 @@
               {% endif %}
 
               {% assign product_line = product.metafields.globalhealing.product_line.value %}
+              {% if product_line_link == blank %}
+                {% assign product_line_link = product.metafields.globalhealing.product_line_link.value %}
+              {% endif %}
+              {% assign product_line_url = product_line_link.url | default: product_line_link %}
 
               {% if product_line != blank %}
                 <div class="product-line-eyebrow">
-                  {{ product_line }}
+                  {% if product_line_url != blank %}
+                    <a href="{{ product_line_url }}">{{ product_line }}</a>
+                  {% else %}
+                    {{ product_line }}
+                  {% endif %}
                 </div>
               {% endif %}
 
@@ -311,7 +319,7 @@
               {% endif %}
             {%- when 'info_accordions' -%}
               {%- render 'gh-flavor-profile', product: product -%}
-              {% if has_accordion_v2 %} 
+              {% if has_accordion_v2 %}
                 {% render 'gh-block-product-accordions', block: block, product: product %}
               {% endif %}
             {%- when 'sku' -%}
