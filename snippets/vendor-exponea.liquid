@@ -18,7 +18,7 @@
   var customer = {};
   var cart_id = getCookie('cart'); //default Shopify cookie name is "cart"
   if (cart_id) customer.cart_id = cart_id;
-  {% if customer && customer.email %}
+  {% if customer %}
   customer.email_id = {{ customer.email | json }};
   customer.shopify_id = {{ customer.id|json }};
   {% endif %}
@@ -35,4 +35,13 @@
     }
   });
 </script>
-<!-- EXPONEA end -->
+<!-- EXPONEA end -->{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% if customer && customer.email %}"
+  to: "{% if customer %}"
+  position: 1702..1719
+{%- endcomment -%}
