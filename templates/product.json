@@ -128,30 +128,6 @@
             "publishId": "zgl654227kz70"
           }
         },
-        "abra_promotions_banner_gift_RQAc3p": {
-          "type": "shopify://apps/abra-promotions/blocks/banner-gift/daa1493a-23b5-48bb-8cb5-7ab1267b4642",
-          "disabled": true,
-          "settings": {
-            "name": "Gift",
-            "color": "#21472d",
-            "icon_color": "#00260f",
-            "progress_bar_color": "#00260f",
-            "font_size": 14,
-            "icon_size": 14,
-            "text_align": "center",
-            "discount_background_color": "#f9f2e8",
-            "discount_padding_y": 10,
-            "discount_padding_x": 10,
-            "discount_title_color": "#000000",
-            "discount_price_color": "#404040",
-            "discount_title_font_size": 14,
-            "discount_price_font_size": 12,
-            "add_variant_color": "#000000",
-            "add_variant_text_color": "#ffffff",
-            "add_variant_disabled_color": "#000000",
-            "add_variant_disabled_text_color": "#ffffff"
-          }
-        },
         "abra_promotions_banner_f4iJ7z": {
           "type": "shopify://apps/abra-promotions/blocks/banner/daa1493a-23b5-48bb-8cb5-7ab1267b4642",
           "disabled": true,
@@ -185,20 +161,6 @@
             "banner_padding_x": 10,
             "text_align": "left"
           }
-        },
-        "abra_promotions_dynamic_text_qHxcwi": {
-          "type": "shopify://apps/abra-promotions/blocks/dynamic-text/daa1493a-23b5-48bb-8cb5-7ab1267b4642",
-          "disabled": true,
-          "settings": {
-            "name": "Default",
-            "dynamic_text_color": "#000000",
-            "dynamic_text_icon_color": "#000000",
-            "dynamic_text_font_size": 14,
-            "dynamic_text_icon_size": 16,
-            "dynamic_text_padding_y": 0,
-            "dynamic_text_padding_x": 0,
-            "text_align": "left"
-          }
         }
       },
       "block_order": [
@@ -220,10 +182,8 @@
         "info_accordions_phd4hW",
         "gh_out_of_stock_form_dAeEPR",
         "tolstoy_shoppable_video_quiz_stories_block_FwffT6",
-        "abra_promotions_banner_gift_RQAc3p",
         "abra_promotions_banner_f4iJ7z",
-        "abra_promotions_banner_nUzYdW",
-        "abra_promotions_dynamic_text_qHxcwi"
+        "abra_promotions_banner_nUzYdW"
       ],
       "custom_css": [
         ".shopify-block > .yotpo-widget-instance:first-child {min-height: 18px;}"
@@ -294,7 +254,7 @@
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "custom_liquid": "<div id=\"reviews\">&nbsp;</div>",
+        "custom_liquid": "<div id=\"reviews\">&nbsp;</div>\n{% if product.handle == 'nac' %}\n  <div class=\"klaviyo-form-RcHq3R\"></div>\n{% endif %}",
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 0
