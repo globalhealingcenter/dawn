@@ -254,7 +254,7 @@
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "custom_liquid": "<div id=\"reviews\">&nbsp;</div>",
+        "custom_liquid": "<div id=\"reviews\">&nbsp;</div>\n{% if product.handle == 'nac' %}\n  <div class=\"klaviyo-form-RcHq3R\"></div>\n{% endif %}",
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 0
