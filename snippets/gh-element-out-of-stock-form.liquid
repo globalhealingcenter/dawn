@@ -11,7 +11,25 @@
     if form_url
         assign post_url = form_url
     endif
+
+    assign has_pdp_url = false
+    if product.metafields.globalhealing.amazon_pdp_url and product.metafields.globalhealing.amazon_in_stock.value == true
+      assign has_pdp_url = true
+    endif
 %}
+
+{% if has_pdp_url %}
+  <div class="mb2">
+    <a class="button button--black button--full-width" href="{{ product.metafields.custom.amazon_pdp_url }}" target="_blank">Sold Out | Available on Amazon →</a>
+  </div>
+  <style>
+    .product__info-container .product-form,
+    .truemed-instructions,
+    .yotpo-product-points-widget{
+      display: none;
+    }
+  </style>
+{% endif %}
 
 <style>
   .out-of-stock-form-signup{
