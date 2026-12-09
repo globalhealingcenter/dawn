@@ -8,13 +8,21 @@
   and the form right below it, and hides the old checkbox/link from the page content.
   If that element is missing, everything stays where the section is placed.
 {%- endcomment -%}
-{{ 'gh-wholesale-application.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'gh-wholesale-application.js' | asset_url }}" defer="defer"></script>
-
 {%- liquid
   assign s = section.settings
   assign current_year = 'now' | date: '%Y'
+  assign show_form = false
+  if s.page_handle == blank or page.handle == s.page_handle
+    assign show_form = true
+  endif
 -%}
+{%- comment -%}
+  The section sits in the shared page.gh template, so it only renders on the page
+  whose handle matches the "Page handle" setting (default: wholesale).
+{%- endcomment -%}
+{%- if show_form -%}
+{{ 'gh-wholesale-application.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'gh-wholesale-application.js' | asset_url }}" defer="defer"></script>
 
 <div
   class="ghwa page-width"
@@ -116,6 +124,7 @@
     </div>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -123,6 +132,13 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "text",
+      "id": "page_handle",
+      "label": "Page handle",
+      "default": "wholesale",
+      "info": "The form only shows on the page with this handle (this section is in the shared GH page template)."
+    },
     {
       "type": "text",
       "id": "webhook_url",
