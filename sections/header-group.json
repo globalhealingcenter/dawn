@@ -16,7 +16,6 @@
       "blocks": {
         "announcement_zDr4xD": {
           "type": "announcement",
-          "disabled": true,
           "settings": {
             "text": "Back in Stock: High Dose NAC IV-Strength for Oral Delivery!",
             "link": "shopify://products/nac"
