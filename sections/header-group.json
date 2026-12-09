@@ -14,19 +14,19 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_zDr4xD": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Back in Stock: High Dose NAC IV-Strength for Oral Delivery!",
+            "link": "shopify://products/nac"
+          }
+        },
         "announcement_bMCjXq": {
           "type": "announcement",
           "settings": {
             "text": "Due to a high volume of orders, temporary shipping delays may occur.",
             "link": ""
-          }
-        },
-        "announcement_zDr4xD": {
-          "type": "announcement",
-          "disabled": true,
-          "settings": {
-            "text": "Just launched! Forever Active Creatine",
-            "link": "shopify://products/creatine"
           }
         },
         "announcement_GGCHez": {
@@ -38,8 +38,8 @@
         }
       },
       "block_order": [
-        "announcement_bMCjXq",
         "announcement_zDr4xD",
+        "announcement_bMCjXq",
         "announcement_GGCHez"
       ],
       "custom_css": [
