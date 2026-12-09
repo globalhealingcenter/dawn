@@ -23,6 +23,7 @@
         },
         "announcement_bMCjXq": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "Due to a high volume of orders, temporary shipping delays may occur.",
             "link": ""
