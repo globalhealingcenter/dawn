@@ -75,13 +75,14 @@
       <div class="ghwa-grid">
         {%- render 'gh-wholesale-field', name: 'email', label: 'Email Address', type: 'email', required: true, autocomplete: 'email', full: true -%}
         {%- render 'gh-wholesale-field', name: 'business_name', label: 'Business Name', required: true, autocomplete: 'organization', full: true -%}
-        {%- render 'gh-wholesale-field', name: 'revenue_last_year', label: 'Revenue Generated Last Year', required: true, options: s.options_revenue -%}
-        {%- render 'gh-wholesale-field', name: 'online_sales_percent', label: '% of Online Sales', required: true, options: s.options_online_sales -%}
+        {%- comment -%} Field types match the Zendesk Wholesale Lead Application form (number / text / one dropdown). {%- endcomment -%}
+        {%- render 'gh-wholesale-field', name: 'revenue_last_year', label: 'Revenue Generated Last Year', type: 'number', required: true, attrs: 'min="0" step="1" inputmode="numeric"' -%}
+        {%- render 'gh-wholesale-field', name: 'online_sales_percent', label: '% of Online Sales', type: 'number', required: true, attrs: 'min="0" max="100" step="1" inputmode="numeric"' -%}
         {%- capture year_attrs %}min="1800" max="{{ current_year }}" step="1" inputmode="numeric"{% endcapture -%}
-        {%- render 'gh-wholesale-field', name: 'year_established', label: 'What Year Was Your Business Established?', type: 'number', required: true, options: s.options_year_established, attrs: year_attrs, full: true -%}
-        {%- render 'gh-wholesale-field', name: 'products_interested', label: 'What Products Are You Interested in Selling?', required: true, options: s.options_products, full: true -%}
-        {%- render 'gh-wholesale-field', name: 'heard_about', label: 'How Did You Hear About Global Healing?', required: true, options: s.options_heard_about, full: true -%}
-        {%- render 'gh-wholesale-field', name: 'business_description', label: 'Describe Your Business', type: 'textarea', required: true, full: true -%}
+        {%- render 'gh-wholesale-field', name: 'year_established', label: 'What Year Was Your Business Established?', type: 'number', required: true, attrs: year_attrs, full: true -%}
+        {%- render 'gh-wholesale-field', name: 'products_interested', label: 'What Products Are You Interested in Selling?', required: true, full: true -%}
+        {%- render 'gh-wholesale-field', name: 'heard_about', label: 'How Did You Hear About Global Healing?', required: true, full: true -%}
+        {%- render 'gh-wholesale-field', name: 'business_description', label: 'Describe Your Business', required: true, options: s.options_business_type, full: true -%}
         {%- capture url_attrs %}inputmode="url" pattern="\S+\.\S+" placeholder="www.example.com"{% endcapture -%}
         {%- render 'gh-wholesale-field', name: 'company_website', label: 'Company Website', required: true, autocomplete: 'url', attrs: url_attrs, full: true -%}
         {%- render 'gh-wholesale-field', name: 'first_name', label: 'First Name', autocomplete: 'given-name' -%}
@@ -90,9 +91,9 @@
         {%- render 'gh-wholesale-field', name: 'address_line_1', label: 'Address Line 1', required: true, autocomplete: 'address-line1', full: true -%}
         {%- render 'gh-wholesale-field', name: 'suite_floor', label: 'Suite/Floor', autocomplete: 'address-line2', full: true -%}
         {%- render 'gh-wholesale-field', name: 'city', label: 'City', required: true, autocomplete: 'address-level2' -%}
-        {%- render 'gh-wholesale-field', name: 'state_province', label: 'State/Province', required: true, autocomplete: 'address-level1', options: s.options_state -%}
+        {%- render 'gh-wholesale-field', name: 'state_province', label: 'State/Province', required: true, autocomplete: 'address-level1' -%}
         {%- render 'gh-wholesale-field', name: 'zip_postal_code', label: 'Zip/Postal Code', required: true, autocomplete: 'postal-code' -%}
-        {%- render 'gh-wholesale-field', name: 'country', label: 'Country', required: true, autocomplete: 'country-name', options: s.options_country -%}
+        {%- render 'gh-wholesale-field', name: 'country', label: 'Country', required: true, autocomplete: 'country-name' -%}
 
         <div class="ghwa-field ghwa-field--full">
           <label class="ghwa-label" for="ghwa-attachments-{{ section.id }}">Attachments</label>
@@ -200,44 +201,14 @@
     },
     {
       "type": "header",
-      "content": "Dropdown options",
-      "info": "One option per line, same order as the Zendesk form. Leave empty to show a text box instead."
+      "content": "Dropdown options"
     },
     {
       "type": "textarea",
-      "id": "options_revenue",
-      "label": "Revenue Generated Last Year"
-    },
-    {
-      "type": "textarea",
-      "id": "options_online_sales",
-      "label": "% of Online Sales"
-    },
-    {
-      "type": "textarea",
-      "id": "options_year_established",
-      "label": "What Year Was Your Business Established?",
-      "info": "Leave empty to show a year box."
-    },
-    {
-      "type": "textarea",
-      "id": "options_products",
-      "label": "What Products Are You Interested in Selling?"
-    },
-    {
-      "type": "textarea",
-      "id": "options_heard_about",
-      "label": "How Did You Hear About Global Healing?"
-    },
-    {
-      "type": "textarea",
-      "id": "options_state",
-      "label": "State/Province"
-    },
-    {
-      "type": "textarea",
-      "id": "options_country",
-      "label": "Country"
+      "id": "options_business_type",
+      "label": "Describe Your Business",
+      "default": "Health Food Store\nHealth Practitioner\nGrocery Store\nOnline Nutrition Store\nPharmacy\nOther",
+      "info": "One option per line, same order as the Zendesk form."
     },
     {
       "type": "header",
