@@ -1,0 +1,251 @@
+{%- comment -%}
+  Wholesale application form (GHG-203).
+  Replaces the external Zendesk application link on the Wholesale page.
+  Posts multipart form data to a Zapier catch hook; Zapier creates the Zendesk ticket.
+
+  Placement: on load, the script puts the agreement checkbox + Start Application button
+  inside the element matched by "Insert after" (the criteria box in the page content)
+  and the form right below it, and hides the old checkbox/link from the page content.
+  If that element is missing, everything stays where the section is placed.
+{%- endcomment -%}
+{{ 'gh-wholesale-application.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'gh-wholesale-application.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign s = section.settings
+  assign current_year = 'now' | date: '%Y'
+-%}
+
+<div
+  class="ghwa page-width"
+  id="ghwa-{{ section.id }}"
+  data-ghwa
+  data-insert-after="{{ s.insert_after | escape }}"
+  data-max-files="{{ s.max_files }}"
+  data-max-file-mb="{{ s.max_file_mb }}"
+  {% if request.design_mode %}data-design-mode{% endif %}
+>
+  <div class="ghwa-gate center" data-ghwa-gate>
+    <label class="ghwa-agree" for="ghwa-agree-{{ section.id }}">
+      <input type="checkbox" id="ghwa-agree-{{ section.id }}" data-ghwa-agree>
+      {{ s.agree_label }}
+    </label>
+    <div class="pt3">
+      <button type="button" class="button" data-ghwa-start disabled aria-controls="ghwa-panel-{{ section.id }}" aria-expanded="false">
+        {{- s.start_label -}}
+      </button>
+    </div>
+  </div>
+
+  <div class="ghwa-panel" id="ghwa-panel-{{ section.id }}" data-ghwa-panel {% unless request.design_mode %}hidden{% endunless %}>
+    <h2 class="ghwa-heading h3 color-green">{{ s.heading }}</h2>
+    {%- if s.description != blank -%}
+      <div class="ghwa-description">{{ s.description }}</div>
+    {%- endif -%}
+
+    <form
+      class="ghwa-form"
+      action="{{ s.webhook_url | escape }}"
+      method="post"
+      enctype="multipart/form-data"
+      novalidate
+      data-ghwa-form
+    >
+      <input type="hidden" name="subject" value="New Wholesale Application">
+      <input type="hidden" name="topic" value="wholesale-application">
+      <input type="hidden" name="page_url" value="{{ canonical_url | escape }}">
+      <input type="hidden" name="theme_role" value="" data-ghwa-theme-role>
+      <input type="hidden" name="form_started_at" value="" data-ghwa-started>
+      <input type="hidden" name="seconds_to_submit" value="">
+
+      {%- comment -%} Honeypot: hidden from people, bots fill it. Zapier drops the submission if it has a value. {%- endcomment -%}
+      <div class="ghwa-hp" aria-hidden="true">
+        <label for="ghwa-company-fax-{{ section.id }}">Company fax</label>
+        <input type="text" id="ghwa-company-fax-{{ section.id }}" name="company_fax" tabindex="-1" autocomplete="off" value="">
+      </div>
+
+      <div class="ghwa-grid">
+        {%- render 'gh-wholesale-field', name: 'email', label: 'Email Address', type: 'email', required: true, autocomplete: 'email', full: true -%}
+        {%- render 'gh-wholesale-field', name: 'business_name', label: 'Business Name', required: true, autocomplete: 'organization', full: true -%}
+        {%- render 'gh-wholesale-field', name: 'revenue_last_year', label: 'Revenue Generated Last Year', required: true, options: s.options_revenue -%}
+        {%- render 'gh-wholesale-field', name: 'online_sales_percent', label: '% of Online Sales', required: true, options: s.options_online_sales -%}
+        {%- capture year_attrs %}min="1800" max="{{ current_year }}" step="1" inputmode="numeric"{% endcapture -%}
+        {%- render 'gh-wholesale-field', name: 'year_established', label: 'What Year Was Your Business Established?', type: 'number', required: true, options: s.options_year_established, attrs: year_attrs, full: true -%}
+        {%- render 'gh-wholesale-field', name: 'products_interested', label: 'What Products Are You Interested in Selling?', required: true, options: s.options_products, full: true -%}
+        {%- render 'gh-wholesale-field', name: 'heard_about', label: 'How Did You Hear About Global Healing?', required: true, options: s.options_heard_about, full: true -%}
+        {%- render 'gh-wholesale-field', name: 'business_description', label: 'Describe Your Business', type: 'textarea', required: true, full: true -%}
+        {%- capture url_attrs %}inputmode="url" pattern="\S+\.\S+" placeholder="www.example.com"{% endcapture -%}
+        {%- render 'gh-wholesale-field', name: 'company_website', label: 'Company Website', required: true, autocomplete: 'url', attrs: url_attrs, full: true -%}
+        {%- render 'gh-wholesale-field', name: 'first_name', label: 'First Name', autocomplete: 'given-name' -%}
+        {%- render 'gh-wholesale-field', name: 'last_name', label: 'Last Name', autocomplete: 'family-name' -%}
+        {%- render 'gh-wholesale-field', name: 'phone', label: 'Telephone', type: 'tel', autocomplete: 'tel', full: true -%}
+        {%- render 'gh-wholesale-field', name: 'address_line_1', label: 'Address Line 1', required: true, autocomplete: 'address-line1', full: true -%}
+        {%- render 'gh-wholesale-field', name: 'suite_floor', label: 'Suite/Floor', autocomplete: 'address-line2', full: true -%}
+        {%- render 'gh-wholesale-field', name: 'city', label: 'City', required: true, autocomplete: 'address-level2' -%}
+        {%- render 'gh-wholesale-field', name: 'state_province', label: 'State/Province', required: true, autocomplete: 'address-level1', options: s.options_state -%}
+        {%- render 'gh-wholesale-field', name: 'zip_postal_code', label: 'Zip/Postal Code', required: true, autocomplete: 'postal-code' -%}
+        {%- render 'gh-wholesale-field', name: 'country', label: 'Country', required: true, autocomplete: 'country-name', options: s.options_country -%}
+
+        <div class="ghwa-field ghwa-field--full">
+          <label class="ghwa-label" for="ghwa-attachments-{{ section.id }}">Attachments</label>
+          <input
+            class="ghwa-input ghwa-file"
+            type="file"
+            id="ghwa-attachments-{{ section.id }}"
+            name="attachments"
+            accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+            multiple
+            data-ghwa-files
+            aria-describedby="ghwa-attachments-help-{{ section.id }}"
+          >
+          <p class="ghwa-help" id="ghwa-attachments-help-{{ section.id }}">
+            PDF, JPG or PNG. Up to {{ s.max_files }} files, {{ s.max_file_mb }} MB each.
+          </p>
+        </div>
+      </div>
+
+      <p class="ghwa-message ghwa-message--error" data-ghwa-error role="alert" hidden>{{ s.error_message }}</p>
+
+      <div class="ghwa-actions">
+        <button type="submit" class="button" data-ghwa-submit>{{ s.submit_label }}</button>
+      </div>
+    </form>
+
+    <div class="ghwa-message ghwa-message--success" data-ghwa-success role="status" tabindex="-1" hidden>
+      {{ s.success_message }}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "GH Wholesale Application",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "webhook_url",
+      "label": "Zapier webhook URL",
+      "info": "Catch Hook URL of the wholesale Zap."
+    },
+    {
+      "type": "text",
+      "id": "insert_after",
+      "label": "Place below element (CSS selector)",
+      "default": "#wholesale-agreements",
+      "info": "The checkbox and button go inside this element, the form right below it. Leave empty to keep them where the section is."
+    },
+    {
+      "type": "header",
+      "content": "Copy"
+    },
+    {
+      "type": "textarea",
+      "id": "agree_label",
+      "label": "Agreement checkbox",
+      "default": "I agree that I have read the wholesale requirements and would like to proceed with an application for a wholesale account."
+    },
+    {
+      "type": "text",
+      "id": "start_label",
+      "label": "Start button",
+      "default": "Start Application"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Wholesale Application"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Interested in becoming a Global Healing wholesale partner? Complete the application below, and our Wholesale Team will be in touch.</p>"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit button",
+      "default": "Submit Application"
+    },
+    {
+      "type": "textarea",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thank you for your interest in partnering with Global Healing! Your wholesale application has been successfully submitted. Our Wholesale Team will review your information and contact you regarding the next steps."
+    },
+    {
+      "type": "textarea",
+      "id": "error_message",
+      "label": "Error message",
+      "default": "We were unable to submit your application. Please try again."
+    },
+    {
+      "type": "header",
+      "content": "Dropdown options",
+      "info": "One option per line, same order as the Zendesk form. Leave empty to show a text box instead."
+    },
+    {
+      "type": "textarea",
+      "id": "options_revenue",
+      "label": "Revenue Generated Last Year"
+    },
+    {
+      "type": "textarea",
+      "id": "options_online_sales",
+      "label": "% of Online Sales"
+    },
+    {
+      "type": "textarea",
+      "id": "options_year_established",
+      "label": "What Year Was Your Business Established?",
+      "info": "Leave empty to show a year box."
+    },
+    {
+      "type": "textarea",
+      "id": "options_products",
+      "label": "What Products Are You Interested in Selling?"
+    },
+    {
+      "type": "textarea",
+      "id": "options_heard_about",
+      "label": "How Did You Hear About Global Healing?"
+    },
+    {
+      "type": "textarea",
+      "id": "options_state",
+      "label": "State/Province"
+    },
+    {
+      "type": "textarea",
+      "id": "options_country",
+      "label": "Country"
+    },
+    {
+      "type": "header",
+      "content": "Attachments"
+    },
+    {
+      "type": "range",
+      "id": "max_files",
+      "label": "Max files",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "max_file_mb",
+      "label": "Max size per file",
+      "unit": "MB",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 10
+    }
+  ]
+}
+{% endschema %}

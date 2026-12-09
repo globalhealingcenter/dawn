@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "gh-page",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "wholesale_application": {
+      "type": "gh-wholesale-application",
+      "settings": {
+        "webhook_url": "",
+        "insert_after": "#wholesale-agreements"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "wholesale_application"
+  ]
+}

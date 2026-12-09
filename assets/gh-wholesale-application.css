@@ -1,0 +1,163 @@
+/* Wholesale application form (GHG-203). Classes are not scoped to the section
+   because the script moves the gate and panel into the page content. */
+
+.ghwa-gate {
+  margin-top: 2rem;
+}
+
+.ghwa-agree {
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  max-width: 60rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ghwa-agree input {
+  flex: 0 0 auto;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-top: 0.2rem;
+  accent-color: var(--gh-color-green, #21472d);
+}
+
+.ghwa-gate .button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ghwa-panel {
+  max-width: 80rem;
+  margin: 4rem auto 0;
+  scroll-margin-top: 12rem;
+}
+
+.ghwa-panel[hidden],
+.ghwa-message[hidden],
+.ghwa-form[hidden] {
+  display: none;
+}
+
+.ghwa-heading {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.ghwa-description {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.ghwa-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .ghwa-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ghwa-field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.ghwa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.ghwa-label {
+  font-weight: 600;
+  color: var(--gh-color-green, #21472d);
+}
+
+.ghwa-required {
+  margin-left: 0.25rem;
+  color: #b3261e;
+}
+
+.ghwa-input {
+  width: 100%;
+  min-height: 4.6rem;
+  padding: 1rem 1.2rem;
+  font: inherit;
+  font-size: 1.6rem;
+  color: rgb(var(--color-foreground, 18, 18, 18));
+  background: #fff;
+  border: 1px solid rgba(var(--color-foreground, 18, 18, 18), 0.35);
+  border-radius: var(--inputs-radius, 3px);
+  box-sizing: border-box;
+}
+
+.ghwa-input:focus {
+  outline: 2px solid var(--gh-color-green, #21472d);
+  outline-offset: 1px;
+}
+
+.ghwa-select {
+  appearance: auto;
+}
+
+.ghwa-textarea {
+  min-height: 12rem;
+  resize: vertical;
+}
+
+.ghwa-file {
+  padding: 0.8rem;
+  background: transparent;
+  border-style: dashed;
+}
+
+.ghwa-help {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/* Show browser validation state only after the applicant has interacted. */
+.ghwa-input:user-invalid {
+  border-color: #b3261e;
+}
+
+/* Honeypot: off-screen, not display:none (some bots skip hidden fields). */
+.ghwa-hp {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ghwa-actions {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.ghwa-actions .button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.ghwa-message {
+  margin: 2rem 0 0;
+  padding: 1.5rem 2rem;
+  border-radius: var(--border-radius, 3px);
+}
+
+.ghwa-message--error {
+  color: #b3261e;
+  background: #fcebea;
+}
+
+.ghwa-message--success {
+  color: var(--gh-color-green, #21472d);
+  background: var(--gh-color-cream, #f9f2e8);
+  text-align: center;
+  outline: none;
+}
