@@ -538,6 +538,22 @@
 
           {% when 'backstory-v2' %}
             {% if block.title.main != blank or block.content != blank %}
+              {% assign backstory_default_desktop = 'https://cdn.shopify.com/s/files/1/0555/3474/7822/files/backstory.png?v=1785864887' %}
+              {% assign backstory_default_mobile = 'https://cdn.shopify.com/s/files/1/0555/3474/7822/files/backstory-mobiles.png?v=1789053331' %}
+
+              {% assign backstory_desktop = block.image.desktop | strip %}
+              {% assign backstory_mobile = block.image.mobile | strip %}
+
+              {% assign backstory_desktop_image = backstory_desktop | default: backstory_default_desktop %}
+              {% assign backstory_mobile_image = backstory_mobile
+                | default: backstory_desktop
+                | default: backstory_default_mobile
+              %}
+
+              {% assign backstory_alt = block.image_alt | strip_html | strip %}
+              {% assign backstory_title_alt = block.title.main | strip_html | strip %}
+              {% assign backstory_alt = backstory_alt | default: backstory_title_alt | default: 'Backstory' %}
+
               <div class="ghd--block--backstory-v2 ghd--block">
                 <div class="ghd--block--backstory-v2__cols">
                   <div class="ghd--block--backstory-v2__content">
@@ -562,17 +578,15 @@
                     <picture>
                       <source
                         media="(min-width: 750px)"
-                        srcset="https://cdn.shopify.com/s/files/1/0555/3474/7822/files/backstory.png?v=1785864887"
+                        srcset="{{ backstory_desktop_image | escape }}"
                       >
-
                       <source
                         media="(max-width: 749px)"
-                        srcset="https://cdn.shopify.com/s/files/1/0555/3474/7822/files/backstory-mobiles.png?v=1789053331"
+                        srcset="{{ backstory_mobile_image | escape }}"
                       >
-
                       <img
-                        src="https://cdn.shopify.com/s/files/1/0555/3474/7822/files/backstory.png?v=1785864887"
-                        alt="Backstory"
+                        src="{{ backstory_desktop_image | escape }}"
+                        alt="{{ backstory_alt | escape }}"
                         loading="lazy"
                       >
                     </picture>
