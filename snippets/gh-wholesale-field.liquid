@@ -1,0 +1,63 @@
+{%- comment -%}
+  One field of the wholesale application form.
+
+  Params:
+    name          input name sent to Zapier (snake_case)
+    label         visible label
+    type          text | email | tel | number | textarea (default text)
+    required      true/false
+    autocomplete  autocomplete token (optional)
+    options       newline-separated dropdown options; when present the field
+                  renders as a <select>, otherwise as an input of `type`
+    full          true = spans both columns
+    attrs         extra raw attributes for the input (optional)
+{%- endcomment -%}
+{%- liquid
+  assign field_id = 'ghwa-' | append: name
+  assign opts = options | strip
+  assign field_type = type | default: 'text'
+-%}
+<div class="ghwa-field{% if full %} ghwa-field--full{% endif %}">
+  <label class="ghwa-label" for="{{ field_id }}">
+    {{- label -}}
+    {%- if required %}<span class="ghwa-required" aria-hidden="true">*</span>{% endif -%}
+  </label>
+
+  {%- if opts != blank -%}
+    {%- assign lines = opts | newline_to_br | split: '<br />' -%}
+    <select
+      class="ghwa-input ghwa-select"
+      id="{{ field_id }}"
+      name="{{ name }}"
+      {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+      {% if required %}required{% endif %}
+    >
+      <option value="">-</option>
+      {%- for line in lines -%}
+        {%- assign opt = line | strip -%}
+        {%- if opt != blank -%}
+          <option value="{{ opt | escape }}">{{ opt | escape }}</option>
+        {%- endif -%}
+      {%- endfor -%}
+    </select>
+  {%- elsif field_type == 'textarea' -%}
+    <textarea
+      class="ghwa-input ghwa-textarea"
+      id="{{ field_id }}"
+      name="{{ name }}"
+      rows="5"
+      {% if required %}required{% endif %}
+      {{ attrs }}
+    ></textarea>
+  {%- else -%}
+    <input
+      class="ghwa-input"
+      type="{{ field_type }}"
+      id="{{ field_id }}"
+      name="{{ name }}"
+      {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+      {% if required %}required{% endif %}
+      {{ attrs }}
+    >
+  {%- endif -%}
+</div>

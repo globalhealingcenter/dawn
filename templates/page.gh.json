@@ -1,1 +1,1 @@
-{"sections":{"main":{"type":"gh-page","settings":{"padding_top":0,"padding_bottom":0}}},"order":["main"]}
+{"sections":{"main":{"type":"gh-page","settings":{"padding_top":0,"padding_bottom":0}},"wholesale_application":{"type":"gh-wholesale-application","settings":{"page_handle":"wholesale","webhook_url":"https://hooks.zapier.com/hooks/catch/29759405/4rwp0li/","insert_after":"#wholesale-agreements"}}},"order":["main","wholesale_application"]}
