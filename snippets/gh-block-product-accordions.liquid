@@ -275,7 +275,7 @@
               {% if sf_v3 %}
                 <br>
                 {% render 'gh-product-supplement-facts-v3', panels: config.supplement_facts_v3 %}
-                <br>
+                <br><br>
               {% else %}
                 <div class="supplement-facts-label">
                 {% if supplement_label.image != blank %}
@@ -648,6 +648,12 @@
   .supplement-facts-clean-copy strong {
     font-weight: 700;
     color: inherit;
+  }
+
+  /* Supplement facts v3 variant accordion: lighter dividers in this tab only (theme default is --gh-color-gray in gh.css) */
+  .supplement-facts-content .ghd--details details,
+  .supplement-facts-content .ghd--details > span {
+    border-color: #d9d6d0;
   }
 
   .supplement-facts-anchor {
