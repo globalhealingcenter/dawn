@@ -17,11 +17,15 @@
   {% assign tab_one_title = 'About' %}
 {% endif %}
 
+{% assign tab_one_subtitle = product.metafields.globalhealing.bottles_sold.value | strip %}
+
 <div class="product__info-tabs" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
   <div class="info-tabs__links">
     <div class="about-tab-title active">
       <h3>{{ tab_one_title }}</h3>
-      <span class="tab_one_subtitle">{{ product.metafields.globalhealing.bottles_sold }}</span>
+      {% if tab_one_subtitle != blank %}
+        <span class="tab_one_subtitle">{{ tab_one_subtitle }}</span>
+      {% endif %}
     </div>
   </div>
 
@@ -74,6 +78,9 @@
     font-weight: 400;
     border-left: 2px solid var(--gh-color-gold);
     padding-left: 15px;
+  }
+  .tab_one_subtitle:empty {
+    display: none;
   }
   .about-tab-title h3 {
     font-size: 20px;
