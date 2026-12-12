@@ -10,7 +10,8 @@
   {array} panels: required. Each entry may be the panel object itself, or the
       whole supplement_facts_parsed wrapper whose own `panel` key holds it — both
       are unwrapped. The accordion title comes from the entry's `title`, else its
-      `variant.title`, else the panel heading.
+      `variant.title` (prefixed with `variant.supply_duration` and an em dash
+      when set), else the panel heading.
   {boolean} styles: optional, default true. Emitted once per render of this
       snippet, no matter how many panels. Set false on the second and later
       renders on a page ({% render %} is an isolated scope, so the snippet cannot
@@ -72,8 +73,14 @@
       {%- if p.panel -%}{%- assign p = p.panel -%}{%- endif -%}
     {%- endunless -%}
 
+    {%- comment -%} "30 Day Supply — 16 fl oz" when the variant has a supply duration {%- endcomment -%}
+    {%- assign variant_title = item.variant.title -%}
+    {%- if variant_title != blank and item.variant.supply_duration != blank -%}
+      {%- assign variant_title = item.variant.supply_duration | append: ' — ' | append: variant_title -%}
+    {%- endif -%}
+
     {%- assign item_title = item.title
-      | default: item.variant.title
+      | default: variant_title
       | default: p.panel_title
       | default: 'Supplement Facts'
     -%}
