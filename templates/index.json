@@ -58,11 +58,11 @@
             "banner_2_order": 2,
             "banner_2_start_date": "",
             "banner_2_end_date": "",
-            "banner_3_desktop_image": "shopify://shop_images/2026-bfcm-cm-desktop-banner.jpg",
+            "banner_3_desktop_image": "shopify://shop_images/12142026-glp-1-preorder-desktop.jpg",
             "banner_3_desktop_video": "",
-            "banner_3_mobile_image": "shopify://shop_images/2026-bfcm-cm-mobile-banner.jpg",
+            "banner_3_mobile_image": "shopify://shop_images/12142026-glp-1-preorder-mobile.jpg",
             "banner_3_mobile_video": "",
-            "banner_3_url": "https://globalhealing.com/pages/bfcm-2026?utm_source=site&utm_medium=homepagebanner&utm_campaign=bfcm_cm&utm_content=cm",
+            "banner_3_url": "https://globalhealing.com/products/natural-glp-1-supplement?utm_source=site&utm_medium=homepagebanner&utm_campaign=glp-1&utm_content=preorder",
             "banner_3_visible": false,
             "banner_3_order": 1,
             "banner_3_start_date": "",
@@ -580,35 +580,6 @@
     },
     "17649547427ed9a738": {
       "type": "apps",
-      "blocks": {
-        "abra_promotions_banner_gift_Ah9kQR": {
-          "type": "shopify://apps/abra-promotions/blocks/banner-gift/daa1493a-23b5-48bb-8cb5-7ab1267b4642",
-          "disabled": true,
-          "settings": {
-            "name": "Gift",
-            "color": "#000000",
-            "icon_color": "#000000",
-            "progress_bar_color": "#119e52",
-            "font_size": 14,
-            "icon_size": 14,
-            "text_align": "center",
-            "discount_background_color": "#e7f5ee",
-            "discount_padding_y": 10,
-            "discount_padding_x": 10,
-            "discount_title_color": "#000000",
-            "discount_price_color": "#404040",
-            "discount_title_font_size": 14,
-            "discount_price_font_size": 12,
-            "add_variant_color": "#000000",
-            "add_variant_text_color": "#ffffff",
-            "add_variant_disabled_color": "#000000",
-            "add_variant_disabled_text_color": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "abra_promotions_banner_gift_Ah9kQR"
-      ],
       "settings": {
         "include_margins": true
       }
