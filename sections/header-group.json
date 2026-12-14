@@ -23,9 +23,8 @@
         },
         "announcement_bMCjXq": {
           "type": "announcement",
-          "disabled": true,
           "settings": {
-            "text": "Due to a high volume of orders, temporary shipping delays may occur.",
+            "text": "Plan Ahead for the Holidays — Order by Dec. 17",
             "link": ""
           }
         },
