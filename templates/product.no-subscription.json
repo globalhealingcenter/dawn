@@ -36,6 +36,12 @@
             "tab_1_title": "About"
           }
         },
+        "info_tabs_v2_m66KHU": {
+          "type": "info_tabs_v2",
+          "settings": {
+            "tab_1_title": "About"
+          }
+        },
         "price": {
           "type": "price",
           "settings": {}
@@ -56,6 +62,7 @@
         "gh_out_of_stock_form_f4Aq77": {
           "type": "gh_out_of_stock_form",
           "settings": {
+            "form_url": "",
             "message": "<p><strong>Sorry we’re out of stock.</strong></p><p>At Global Healing, we refuse to compromise on quality. Every batch undergoes strict testing to meet our standards, which can sometimes lead to delays. We’re working to source the best ingredients and restock as soon as possible.</p><p>Enter your email below to be notified when we’re back in stock.</p>",
             "success_message": "<p>Success! You'll be receiving an email shortly.</p>",
             "force_show": false
@@ -73,6 +80,7 @@
         "title",
         "6cec8e15-6f0b-42e3-ab3f-9bf022206d45",
         "e142f8f9-de0e-4693-8e61-18c1d705b427",
+        "info_tabs_v2_m66KHU",
         "price",
         "variant_picker",
         "buy_buttons",
