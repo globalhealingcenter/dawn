@@ -571,6 +571,40 @@
                           {{ block.content }}
                         </div>
                       {% endif %}
+
+                      {%- comment -%}
+                        Optional video, opened in a modal (same pattern as the "Discover Our Artistry"
+                        button on /pages/quality-purity). Set in GH Tools: Backstory (v2) > Add video (modal).
+                      {%- endcomment -%}
+                      {% assign backstory_video_src = block.video_src | strip %}
+                      {% if backstory_video_src != blank %}
+                        {% assign backstory_video_id = 'backstory-video-' | append: forloop.index %}
+                        {% assign backstory_video_label = block.video_modal_button_label | strip | default: 'Watch the Video' | escape %}
+
+                        {% capture backstory_video_button %}<svg class="ghd--block--backstory-v2__video-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M4 2.5v11l9.5-5.5z"/></svg>{{ backstory_video_label }}{% endcapture %}
+                        {% capture backstory_video_content %}
+                          <video class="ghd--block--backstory-v2__video" controls playsinline preload="none">
+                            <source type="video/mp4" src="{{ backstory_video_src | escape }}">
+                          </video>
+                        {% endcapture %}
+
+                        <div class="ghd--block--backstory-v2__video-link">
+                          {% render 'gh-element-dialog',
+                            button_text: backstory_video_button,
+                            button_class: 'button--text-link ghd--block--backstory-v2__video-button font-proxima',
+                            id: backstory_video_id,
+                            content: backstory_video_content
+                          %}
+                        </div>
+
+                        <script>
+                          {
+                            // Stop playback when the modal closes (Close button, backdrop click or Esc)
+                            const dialog = document.getElementById('dialog-{{ backstory_video_id }}');
+                            dialog && dialog.addEventListener('close', () => dialog.querySelector('video')?.pause());
+                          }
+                        </script>
+                      {% endif %}
                     </div>
                   </div>
 

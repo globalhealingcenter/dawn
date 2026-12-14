@@ -990,6 +990,28 @@
     margin-bottom: 0;
 }
 
+.ghd--block--backstory-v2__video-link {
+    margin-top: 3rem;
+}
+
+.ghd--block--backstory-v2__video-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.ghd--block--backstory-v2__video-icon {
+    flex: none;
+}
+
+.ghd--block--backstory-v2__video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 .ghd--block--backstory-v2__media {
     position: relative;
     overflow: hidden;
@@ -1099,6 +1121,14 @@
     .ghd--block--backstory-v2__copy {
         font-size: 16px;
         line-height: 24px;
+    }
+
+    .ghd--block--backstory-v2__video-link {
+        margin-top: 20px;
+    }
+
+    .ghd--block--backstory-v2__video-button {
+        font-size: 16px;
     }
 
     .ghd--block--backstory__image img {
