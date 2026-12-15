@@ -14,6 +14,13 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_jwwVnk": {
+          "type": "announcement",
+          "settings": {
+            "text": "Introducing Nature’s GLP-1 Boost | Preorder Today",
+            "link": "https://globalhealing.com/products/natural-glp-1-supplement?utm_source=site&utm_medium=topbar&utm_campaign=glp-4&utm_content=preorder"
+          }
+        },
         "announcement_zDr4xD": {
           "type": "announcement",
           "settings": {
@@ -37,6 +44,7 @@
         }
       },
       "block_order": [
+        "announcement_jwwVnk",
         "announcement_zDr4xD",
         "announcement_bMCjXq",
         "announcement_GGCHez"
