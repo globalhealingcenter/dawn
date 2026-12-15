@@ -59,6 +59,10 @@
             "show_gift_card_recipient": true
           }
         },
+        "info_accordions_CMnRB8": {
+          "type": "info_accordions",
+          "settings": {}
+        },
         "gh_out_of_stock_form_f4Aq77": {
           "type": "gh_out_of_stock_form",
           "settings": {
@@ -84,6 +88,7 @@
         "price",
         "variant_picker",
         "buy_buttons",
+        "info_accordions_CMnRB8",
         "gh_out_of_stock_form_f4Aq77",
         "fd07f90a-d072-4889-9f15-50599ae59cfd"
       ],
