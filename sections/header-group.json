@@ -28,13 +28,6 @@
             "link": "shopify://products/nac"
           }
         },
-        "announcement_bMCjXq": {
-          "type": "announcement",
-          "settings": {
-            "text": "Plan Ahead for the Holidays — Order by Dec. 17",
-            "link": ""
-          }
-        },
         "announcement_GGCHez": {
           "type": "announcement",
           "settings": {
@@ -46,7 +39,6 @@
       "block_order": [
         "announcement_jwwVnk",
         "announcement_zDr4xD",
-        "announcement_bMCjXq",
         "announcement_GGCHez"
       ],
       "custom_css": [
