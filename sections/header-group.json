@@ -41,6 +41,7 @@
         "announcement_zDr4xD",
         "announcement_GGCHez"
       ],
+      "disabled": true,
       "custom_css": [
         ".announcement-bar__message {font-size: 13px; font-weight: 700;}"
       ],
