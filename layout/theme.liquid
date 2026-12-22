@@ -43,6 +43,22 @@
     <meta name="theme-color" content="">
     <meta name="google-site-verification" content="GAl8RHdIopPIKMZdcGYud7wvTvmKLZW32YTWQwdObFI">
 
+    {% comment %}
+      iPhone Safari: show Apple's Smart App Banner (it knows if the app is installed)
+      and hide Tapcart's "Download our official app!" popup, so shoppers don't see both.
+      Other browsers keep Tapcart's popup.
+    {% endcomment %}
+    <meta name="apple-itunes-app" content="app-id=6751608078">
+    <style>html.hide-app-popup #tapcart-web-banner{display:none !important}</style>
+    <script>
+      (function () {
+        var ua = navigator.userAgent;
+        var safari = /iPhone|iPod|iPad/.test(ua) && /Version\/[\d.]+.*Safari\//.test(ua) &&
+          !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA|DuckDuckGo|YaBrowser|Instagram|FBAN|FBAV/.test(ua);
+        if (safari) document.documentElement.classList.add('hide-app-popup');
+      })();
+    </script>
+
     {% if request.path == '/collections/all' %}
       <script>window.location.replace('/collections/products');</script>
     {% endif %}
