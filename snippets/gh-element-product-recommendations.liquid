@@ -16,7 +16,9 @@
                     <li class="glide__slide">
                         <div class="flex flex-column">
                             <div class="center mb2">
-                                {{ product.featured_image |  image_url: width: 600 | image_tag }}
+                                <a href="/products/{{ product.handle }}" tabindex="-1" aria-hidden="true">
+                                    {{ product.featured_image |  image_url: width: 600 | image_tag }}
+                                </a>
                             </div>
                             <div class="flex-auto">
                                 <a class="h4 gh-font-primary color-green text-decoration-none mb1" href="/products/{{ product.handle }}">{{ product.title }}</a>
