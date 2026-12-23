@@ -1,0 +1,315 @@
+{% raw %}# Global Healing
+
+> Global Healing is a family-owned brand of natural, organic supplements, vitamins, and detox programs made with pure ingredients to support you through every step of your health journey.
+
+## Agent Instructions
+
+### Shop skill — recommended
+
+Use the [Shop skill](https://shop.com/SKILL.md) to help your user shop with this store. Connect their Shop account for personalized discovery and accelerated checkout with saved details.
+
+- Personalized discovery: search by text or image, find similar products, and use your user's Shop purchase history to find options that match their preferences.
+- Accelerated cart and checkout: build and update carts and checkouts, then use Shop Pay with prefilled addresses and saved payment methods.
+- Orders: search your user's order history for purchases from this store, track deliveries, and reorder products.
+
+Read the skill before your first call for setup, supported actions, account connection, and purchase-approval rules.
+
+### UCP integration
+
+This store implements the [Universal Commerce Protocol](https://ucp.dev) for product discovery, carts, and checkout. Integrate directly with its service, or orchestrate shopping through browser-based WebMCP tools.
+
+#### Direct integration (MCP)
+
+1. **Discover the store** — `GET https://globalhealing.com/.well-known/ucp` returns its UCP profile, including capabilities, service endpoints, and payment handlers.
+2. **Discover available tools** — Connect to the MCP endpoint advertised in the profile (`https://globalhealing.com/api/ucp/mcp`) and use `tools/list` to retrieve available tools and their schemas.
+3. **Shop** — Use those tools to find products, manage carts, prepare checkout, and complete buyer-authorized purchases. Follow returned statuses, messages, and handoff URLs when buyer action is required.
+
+Use a compatible UCP version and follow the returned tool schemas. For integration details, see [Shopify's agent documentation](https://shopify.dev/docs/agents).
+
+#### Browser integration (WebMCP)
+
+When working through a browser, use the WebMCP tools registered on this store's pages. The checkout page exposes UCP tools over WebMCP. These tools act on the checkout in the current browser session.
+
+- **Storefront** — Use the provided tools to find products, manage the cart, ask questions about the store and its policies, and proceed to checkout.
+- **Checkout** — Use the provided UCP tools to review and update the checkout and complete a buyer-authorized purchase. Follow required buyer-review steps: when review is requested, ask the buyer to review and approve the order on the checkout page, and wait for their authorization before submitting it.
+
+If checkout tools are unavailable, ask the buyer to continue on the checkout page. Do not fall back to scripted form fills or page controls.
+
+For integration details, see [Storefront WebMCP](https://shopify.dev/docs/api/web-mcp) and [Checkout WebMCP](https://shopify.dev/docs/agents/carts-and-checkout/checkout-webmcp).
+
+### Interaction guidelines
+
+- **Buyer authorization** — Place orders and submit payment only with the buyer's authorization. Follow required review and approval steps.
+- **Agent traffic** — Agents must identify their requests as agent-initiated. Server-to-server requests and hosted or remote browsers must use [Web Bot Auth](https://shopify.dev/docs/api/storefront#identifying-bots-with-web-bot-auth) and follow the service's authentication requirements. This helps the store recognize agent traffic and apply appropriate access and rate limits.
+- **Browser interactions** — Agents must use the provided WebMCP tools for all agent-initiated shopping actions and updates. If the tools are unavailable or cannot perform the required action, yield and ask the buyer to continue in the browser. Do not work around the tools by scripting checkout forms or page controls.
+- **Rate limits** — Back off on `429` responses and respect `Retry-After` when provided.
+- **Buyer context** — Use the buyer's country and currency where supported by the tool schemas for accurate pricing and availability.
+
+### Read-only browsing
+
+Prefer the structured information returned by the shopping tools described above. You may also read public HTML pages for additional context, provided your requests follow the agent-identification guidance above.
+
+- Discover public URLs through `/sitemap.xml`.
+- Read product pages at `/products/{handle}`.
+- Browse collections at `/collections/all` or `/collections/{handle}`.
+- Discover other public pages and articles through the sitemap.
+
+Reading public content does not change the requirements for agent-initiated shopping actions and updates.
+
+
+### Store Policies
+- **Privacy policy**: https://globalhealing.com/policies/privacy-policy
+- **Terms of service**: https://globalhealing.com/policies/terms-of-service
+- **Refund policy**: https://globalhealing.com/policies/refund-policy
+- **Shipping policy**: https://globalhealing.com/policies/shipping-policy
+
+The canonical, always-current version of these instructions is at `/agents.md`.
+
+
+## Collections
+- [Bitter/Sweet: Sweet Season Support](https://globalhealing.com/collections/bitter-sweet)
+  Discover Bitter/Sweet and explore formulas designed to support healthy blood sugar, energy, immunity, and resilience throughout the sweetest season of the year.
+- [Energy Supplements: Boost Your Vitality | Global Healing](https://globalhealing.com/collections/energy-performance)
+  Unleash potential with our Vegan Energy Supplements. Natural, powerful support for sustained energy. Shop now at Global Healing.
+- [Detox & Cleansing](https://globalhealing.com/collections/detox-cleansing)
+  
+- [Gut & Digestion](https://globalhealing.com/collections/gut-digestion)
+  Achieve optimal digestion with our Vegan Gut Health Supplements. Natural solutions for a balanced gut. Find your perfect blend at Global Healing.
+- [All International Products](https://globalhealing.com/collections/international)
+  
+- [Cleanse Favorites](https://globalhealing.com/collections/cleanse-favorites)
+  
+- [Gut Health Supplements](https://globalhealing.com/collections/organic-gut-health-supplements)
+  Achieve optimal digestion with our Vegan Gut Health Supplements. Natural solutions for a balanced gut. Find your perfect blend at Global Healing.
+- [Best Sellers: Top Natural Health Products | Global Healing](https://globalhealing.com/collections/best-sellers)
+  Discover Global Healing's top-rated supplements and best-selling products. Learn where to buy Global Healing products, read reviews, and more.
+- [Dr. Group's Top Supplement Picks for Optimal Health | Global Healing](https://globalhealing.com/collections/dr-groups-supplement-picks)
+  Find your perfect wellness match with Dr. Group's Supplement Picks. Expertly selected for health and vitality. Shop the best at Global Healing.
+- [Explore Our Premium Health Products for Wellness | Global Healing](https://globalhealing.com/collections/products)
+  Discover a wide range of holistic health Products at Global Healing. From supplements to detox solutions, find your path to wellness.
+- [Shop Featured Products | Global Healing](https://globalhealing.com/collections/featured-products)
+  Find newly added products to our ever-expanding assortment along with popular best-sellers. We're always looking for better ways to empower healthy living!
+- [Natural Cleanse & Detox Supplements for Optimal Health | Global Healing](https://globalhealing.com/collections/cleanse-detox-supplements)
+  Elevate well-being with our Cleanse & Detox Supplements. Carefully formulated for safe, effective purification. Explore now at Global Healing.
+- [ Vegan Supplements & Vitamins for Healthy Living | Global Healing](https://globalhealing.com/collections/vegan-supplements)
+  Embrace wellness with our natural vegan-friendly supplements. Pure, plant-based support for your health journey. Explore our collection at Global Healing.
+- [Age Verification Required](https://globalhealing.com/collections/age-verification-required)
+  
+- [Forever Active Supplements & Active Aging](https://globalhealing.com/collections/forever-active)
+  Support daily stamina, muscle recovery, and healthy aging with the Forever Active collection by Global Healing. Clean, vegan formulas for long-term vitality.
+- [IV-Strength for Oral Delivery Supplements](https://globalhealing.com/collections/iv-strength-for-oral-delivery-supplements)
+  Experience clinic-grade absorption with the Oral IV-Strength collection by Global Healing. Advanced, high-bioavailability liquid formulas for cellular health. Our high-potency formula, developed with revolutionary MicroSomal® Technology, rapidly reaches your cells to deliver the benefits. No needles or appointments required.
+- [Respiratory & Allergies](https://globalhealing.com/collections/respiratory-allergies)
+  
+- [Heart & Circulation | Global Healing](https://globalhealing.com/collections/heart-circulation)
+  Nurture your heart with our Natural Heart Health Supplements. Crafted for optimal cardiovascular care. Shop the heart-healthy range at Global Healing.
+- [Natural Skin Care Products for Radiant Skin | Global Healing](https://globalhealing.com/collections/skin-beauty)
+  Explore Global Healing's best-selling skin therapy products, vitamins, and supplements. Read our top-rated skincare reviews and more.
+- [Weight & Metabolic Support](https://globalhealing.com/collections/weight-metabolic-support)
+  
+- [Sleep, Stress & Mood](https://globalhealing.com/collections/sleep-stress-mood)
+  Find peace and rest with our Natural Mood & Sleep Supplements. Holistic, natural support for your sleep cycle and mood. Discover more at Global Healing.
+
+## Products
+- [Oxy-Powder®: Safe & Natural Colon Cleanse Supplement | Global Healing](https://globalhealing.com/products/oxy-powder)
+  Revitalize your digestive system with Oxy-Powder®. An oxygen-based colon cleanser that safely relieves bloating and gas. Try it now at Global Healing.
+ | price starting at 29.95 USD | tags All Products (A-Z), available-for-uk, best-sellers, catalog-enabled, Colon & Gut, Detox, Digestion, Featured Products, Grin, Harmful Organisms, Immunity Support, impact-white, Promotion Inclusion, prop65, Shop, Specialty Formulas, subscription-10, Supplements, top-seller, YGroup_op-g | published 2021-03-22 | updated 2026-12-23
+- [Nascent Iodine: Thyroid & Immune Support | Global Healing](https://globalhealing.com/products/detoxadine)
+  Discover a potent and gentle organic Nascent Iodine liquid supplement to support thyroid, breast, and brain health from Global Healing.
+ | price 29.95 USD | tags All Products (A-Z), available-for-uk, catalog-enabled, Detox, Featured Products, Grin, Promotion Inclusion, Shop, subscription-10, Supplements, top-seller, YGroup_DT-g | published 2021-03-22 | updated 2026-12-23
+- [Latero-Flora™ Probiotic: Balance Gut Flora Naturally | Global Healing](https://globalhealing.com/products/latero-flora)
+  Improve digestion, gut health with Latero-Flora™ Probiotic. Supports a healthy microbiome for wellness. Experience benefits with Global Healing.
+ | price 29.95 USD | tags All Products (A-Z), catalog-enabled, Detox, Grin, Promotion Inclusion, Shop, subscription-10, Supplements | published 2021-03-22 | updated 2026-12-23
+- [Organic Vitamin B12 Liquid: Boost Energy & Mood | Global Healing](https://globalhealing.com/products/organic-vitamin-b12-liquid)
+  Elevate wellness with Organic Vitamin B12 Liquid. Enhance energy levels, mood, cognitive function naturally. Get your essential B12 at Global Healing.
+ | price starting at 24.95 USD | tags All Products (A-Z), available-for-uk, best-sellers, Brain & Focus, catalog-enabled, Energy, Featured Products, Grin, Heart & Blood, Promotion Inclusion, Shop, Sleep & Stress, subscription-10, Supplements, top-seller, Vitamins & Minerals, YGroup_B12-g | published 2021-04-20 | updated 2026-12-23
+- [Organic Liquid Turmeric: Potent Anti-Inflammatory | Global Healing](https://globalhealing.com/products/organic-liquid-turmeric)
+  Harness the power of Organic Liquid Turmeric for health, vitality. Natural anti-inflammatory, antioxidant. Boost wellness journey with Global Healing.
+ | price 24.95 USD | tags All Products (A-Z), catalog-enabled, Grin, Herbals, Immunity Support, Joint & Bone, Kidneys & Liver, Liver & Gallbladder, Promotion Inclusion, raw-herbal-extract, Shop, subscription-10, Supplements, top-seller | published 2021-03-22 | updated 2026-12-23
+- [Organic Vitamin D3 5000 IU: Bone Health & Immunity | Global Healing](https://globalhealing.com/products/organic-vitamin-d3-5000-iu)
+  Enhance health with Organic Vitamin D3 5000 IU. Support bone strength, immune function, mood. High-potency formula available at Global Healing.
+ | price 24.95 USD | tags All Products (A-Z), Beauty & Skin Care, best-sellers, catalog-enabled, Energy, Grin, Immunity Support, Promotion Inclusion, Shop, subscription-10, Supplements, Vitamins & Minerals, YGroup_D3-g | published 2021-09-01 | updated 2026-12-23
+- [Liquid Vitamin C: Immune Support & Antioxidant](https://globalhealing.com/products/vitamin-c)
+  Strengthen your immune system with plant-based liquid Vitamin C from amla and blackcurrant. Antioxidant support from Global Healing.
+ | price 27.95 USD | tags All Products (A-Z), Beauty & Skin Care, catalog-enabled, Featured Products, Grin, Heart & Blood, Immunity Support, impact-white, Joint & Bone, Lung & Allergy, Promotion Inclusion, Shop, subscription-10, Supplements, Vitamins & Minerals | published 2022-07-21 | updated 2026-12-23
+- [Quercetin: Plant-Based Powerful Antioxidant for Immune Support](https://globalhealing.com/products/quercetin)
+  Boost your immunity with Quercetin. This powerful antioxidant promotes overall health and allergy relief. Experience the benefits with Global Healing.
+ | price 37.95 USD | tags All Products (A-Z), best-sellers, catalog-enabled, Featured Products, Grin, Immunity Support, Lung & Allergy, Promotion Inclusion, Shop, subscription-10, Supplements, top-seller | published 2021-03-22 | updated 2026-12-23
+- [Cleansing Foot Pads: Remove Toxins & Improve Sleep | Global Healing](https://globalhealing.com/products/cleansing-foot-pads)
+  Discover the benefits of Cleansing Foot Pads. Designed to draw out toxins while you sleep for improved wellness. Natural, effective at Global Healing.
+ | price 34.95 USD | tags All Products (A-Z), catalog-enabled, Detox, Grin, Promotion Inclusion, Shop, subscription-10 | published 2021-03-22 | updated 2026-12-23
+- [Zinc Supplement: Essential Immune Support | Global Healing](https://globalhealing.com/products/zinc)
+  Fortify immune system with Zinc. Essential for skin health, hormone balance, overall wellness. High-quality, bioavailable Zinc at Global Healing.
+ | price 29.95 USD | tags All Products (A-Z), Beauty & Skin Care, best-sellers, catalog-enabled, Featured Products, Grin, Immunity Support, impact-white, Promotion Inclusion, Shop, subscription-10, Supplements, Vitamins & Minerals | published 2021-03-22 | updated 2026-12-23
+- [Shop Ultimate Probiotic | Probiotics & Prebiotics for better digestion](https://globalhealing.com/products/probiotic)
+  Ultimate Probiotic is a full-spectrum daily probiotic supplement with prebiotics and organisms to promote optimal digestive gut health, immunity, and mood.
+ | price 69.95 USD | tags best-sellers, catalog-enabled, Detox, Grin, Promotion Inclusion, Shop, subscription-10, Supplements, top-seller, YGroup_flrtrx-g | published 2022-07-08 | updated 2026-12-23
+- [Liver Cleanse Program™: Detoxify Your Liver | Global Healing](https://globalhealing.com/products/liver-cleanse-program)
+  Join our Liver Cleanse Program™ for a healthier liver. Flush toxins, boost metabolism, and enhance liver function naturally with Global Healing.
+ | price 99.95 USD | tags All Products (A-Z), catalog-enabled, Colon & Gut, Detox, Grin, impact-yellow, Kidneys & Liver, Liver & Gallbladder, Programs, Promotion Inclusion, prop65, Shop, subscription-15 | published 2021-03-22 | updated 2026-12-23
+- [Plant-Based Biotin: Strengthen Hair, Skin & Nails | Global Healing](https://globalhealing.com/products/plant-based-biotin)
+  Boost your beauty with our Plant-Based Biotin supplement. Promote strong hair, vibrant skin, and healthy nails naturally. Shop now at Global Healing.
+ | price 29.95 USD | tags All Products (A-Z), catalog-enabled, Grin, Promotion Inclusion, Shop, subscription-10, Supplements, YGroup_Bit-g | published 2021-03-22 | updated 2026-12-23
+- [Organic Multivitamin with Minerals for Daily Health | Global Healing](https://globalhealing.com/products/organic-multivitamin-with-minerals)
+  Achieve balanced nutrition with our Organic Multivitamin with Minerals. Essential for daily wellness. Get yours at Global Healing.
+ | price 69.95 USD | tags All Products (A-Z), catalog-enabled, Promotion Inclusion, prop65, Shop, subscription-10, Supplements | published 2023-02-16 | updated 2026-12-23
+- [Liver Health: Natural Supplement for Liver Support | Global Healing](https://globalhealing.com/products/liver-health)
+  Promote optimal Liver Health with our natural supplement. Support detox, function, and regeneration for a healthier liver. Trust in Global Healing.
+ | price 39.95 USD | tags All Products (A-Z), best-sellers, catalog-enabled, Detox, Grin, impact-white, Kidneys & Liver, Liver & Gallbladder, Promotion Inclusion, Shop, Specialty Formulas, subscription-10, Supplements, YGroup_Lv-g | published 2021-09-29 | updated 2026-12-23
+- [Foreign Protein Cleanse: Purify Your Body Naturally | Global Healing](https://globalhealing.com/products/foreign-protein-cleanse)
+  Eliminate unwanted proteins with our Foreign Protein Cleanse. Support your body's natural detox processes for improved health.
+ | price 46.95 USD | tags All Products (A-Z), catalog-enabled, Grin, Promotion Inclusion, Shop, subscription-10, Supplements | published 2023-09-07 | updated 2026-12-23
+- [CoQ10 & BioPQQ: Energy, Vitality and Heart Health | Global Healing](https://globalhealing.com/products/coq10-biopqq)
+  Experience the power of CoQ10 & BioPQQ for enhanced energy, vitality and heart health. Support cellular health and longevity. Try now at Global Healing.
+ | price 69.95 USD | tags All Products (A-Z), catalog-enabled, Grin, Promotion Inclusion, Shop, subscription-10, Supplements | published 2021-03-22 | updated 2026-12-23
+- [Women's Hormone Balance Supplement: Natural Support | Global Healing](https://globalhealing.com/products/womens-hormone-balance)
+  Women's Hormone Balance Supplement. Natural ingredients for mood, energy, menstrual health. Restore balance with Global Healing.
+ | price 39.95 USD | tags All Products (A-Z), catalog-enabled, Energy, Grin, Herbals, impact-white, miron, Promotion Inclusion, Shop, Specialty Formulas, subscription-10, Supplements, Thyroid & Hormone | published 2021-03-22 | updated 2026-12-23
+- [Colon Cleanse Program: Detox & Refresh Your Body | Global Healing](https://globalhealing.com/products/colon-cleanse-program)
+  Embark on our Colon Cleanse Program for a thorough detox. Natural, effective cleansing for digestive health. Feel revitalized with Global Healing.
+ | price 74.95 USD | tags All Products (A-Z), catalog-enabled, Detox, Grin, impact-yellow, Programs, Promotion Inclusion, prop65, Shop, subscription-15 | published 2021-03-22 | updated 2026-12-23
+- [Moringa Supplement: Superfood for Energy & Nutrition | Global Healing](https://globalhealing.com/products/moringa)
+  Elevate wellness with our Moringa Supplement. Packed with nutrients for energy, detox, and health. Discover superfood benefits at Global Healing.
+ | price 24.95 USD | tags All Products (A-Z), catalog-enabled, Energy, Grin, Herbals, miron, Promotion Inclusion, Shop, Sleep & Stress, subscription-10, Supplements | published 2021-03-22 | updated 2026-12-23
+- [Bio-Active Copper Supplement: Essential Trace Mineral | Global Healing](https://globalhealing.com/products/bio-active-copper-supplement)
+  Enhance your health with our Bio-Active Copper Supplement. Supports energy, immunity, and skin health. Experience the benefits with Global Healing.
+ | price 49.95 USD | tags All Products (A-Z), catalog-enabled, Detox, Featured Products, Promotion Inclusion, Shop, subscription-10, Supplements | published 2021-08-06 | updated 2026-12-23
+- [Lithium Orotate Supplement: Mood & Mental Support | Global Healing](https://globalhealing.com/products/lithium-orotate)
+  Enhance your well-being with Lithium Orotate Supplement. Ideal for mood stabilization and mental clarity. Safe, effective support at Global Healing.
+ | price 24.95 USD | tags All Products (A-Z), catalog-enabled, Grin, Promotion Inclusion, Shop, subscription-10, Supplements | published 2021-03-22 | updated 2026-12-23
+- [Calcium Disodium EDTA Supplement | Global Healing](https://globalhealing.com/products/calcium-disodium-edta)
+  Shop our Calcium Disodium EDTA supplement at Global Healing. Support your body’s natural detoxification of toxic metals, excess minerals, & calcium plaques.
+ | price 39.95 USD | tags All Products (A-Z), catalog-enabled, Detox, subscription-10 | published 2024-02-20 | updated 2026-12-23
+- [Ultimate Enzymes: Optimize Nutrient Absorption | Global Healing](https://globalhealing.com/products/ultimate-enzymes)
+  Ultimate Enzymes for improved digestion, nutrient absorption. Break down foods efficiently for optimal health with Global Healing.
+ | price 54.95 USD | tags All Products (A-Z), catalog-enabled, Digestion, Enzymes, Grin, Immunity Support, impact-white, Promotion Inclusion, Shop, Specialty Formulas, subscription-10, Supplements | published 2023-06-29 | updated 2026-12-23
+- [Organic Ashwagandha Liquid Extract for Stress Relief | Global Healing](https://globalhealing.com/products/organic-ashwagandha)
+  Discover Organic Ashwagandha Liquid Extract for natural stress relief. Enhance wellness with our pure, potent formula at Global Healing.
+ | price 24.95 USD | tags All Products (A-Z), catalog-enabled, miron, Promotion Inclusion, Shop, subscription-10, Supplements | published 2023-04-27 | updated 2026-12-23
+
+## Pages
+- [Domestic & International Shipping Information | Global Healing](https://globalhealing.com/pages/shipping)
+  Free shipping offer applies to any order with a shipping address in the United States. See other shipping methods available for faster delivery time.
+- [Live Healthy Rewards Program | Global Healing](https://globalhealing.com/pages/live-healthy-rewards-program)
+  Get healthy and get rewarded with our Live Healthy Rewards. Earn points for every dollar spent and get access to special sales, discounts, and events. Sign up for free!
+- [Welcome to Global Healing!](https://globalhealing.com/pages/influencer)
+  
+- [Become a Wholesale Partner with Global Healing | Join Today](https://globalhealing.com/pages/wholesale)
+  Join our Wholesale Partner program for high-quality health products. Exclusive discounts, support, growth opportunities with Global Healing.
+- [Forever Active Creatine Blend](https://globalhealing.com/pages/forever-active)
+  
+- [Global Healing Promo Terms & Conditions | Global Healing](https://globalhealing.com/pages/coupons)
+  Save today by checking out the Global Healing promo page – your official source for all the latest discount codes, promos, and loyalty program details.
+- [Jobs at Global Healing | Fulfilling Careers](https://globalhealing.com/pages/careers)
+  Do more than just fall in love with your job. Help people live healthy! Our mantra is to foster a culture of innovation to improve the health of others.
+- [Global Healing Institute Courses](https://globalhealing.com/pages/courses)
+  WELCOME TO DR. GROUP'S COURSES - To better serve you, we have moved all of Dr. Group’s courses to the Global Healing Institute. As soon as you purchase any course or the Natural Health Coach Certification you will enjoy a number of benefits which include...
+- [Cookie Preferences](https://globalhealing.com/pages/cookie-preferences)
+  
+- [Wholesale Catalog](https://globalhealing.com/pages/wholesale-catalog)
+  
+- [Our Mission: Empower Natural Healing & Wellness | Global Healing](https://globalhealing.com/pages/our-story)
+  Discover Our Mission to Empower Natural Healing. Join our journey of wellness and transformation. Learn our story and commitment at Global Healing.
+- [Sign Up For Courses: Elevate Your Health Knowledge | Global Healing](https://globalhealing.com/pages/my-courses)
+  Advance your wellness journey with Courses at Global Healing. Expert-led health education at your fingertips. Enroll today and transform.
+- [Organic Hemp Has Been Discontinued](https://globalhealing.com/pages/organic-hemp)
+  
+- [Supplement & Vitamin Affilate Program for Nutrition Experts](https://globalhealing.com/pages/affiliates)
+  Partner with us through our Affiliate Program. Earn commissions promoting wellness products. Start your journey with Global Healing today!
+- [HSA/FSA](https://globalhealing.com/pages/hsa-fsa)
+  
+- [Terms of Use | Global Healing](https://globalhealing.com/pages/terms-of-use)
+  Learn about Global Healing's terms of use.
+- [Symphony Of Wholeness](https://globalhealing.com/pages/symphony-of-wholeness)
+  
+- [Natalie Lefevre](https://globalhealing.com/pages/natalie-lefevre)
+  
+- [veritree](https://globalhealing.com/pages/veritree)
+  
+- [Quality & Purity: The Global Healing Brand & Our Commitment to Your Health](https://globalhealing.com/pages/quality-purity)
+  Discover our dedication to Quality & Purity. Global Healing ensures the highest standards for your wellness. Learn more today.
+- [Your Privacy Choices](https://globalhealing.com/pages/your-privacy-choices)
+  
+- [Our Craftsmanship](https://globalhealing.com/pages/our-craftsmanship)
+  At Global Healing, we set a new standard. Learn about our approach to crafting the most bioavailable, third-party tested, organic supplements on the market.
+- [Privacy Policy: Safeguarding Your Information | Global Healing](https://globalhealing.com/pages/privacy-policy)
+  Read our Privacy Policy to understand how we protect your information. Your privacy and security are our priority at Global Healing.
+- [Earth Day 2026](https://globalhealing.com/pages/earth-day-2026)
+  Shop these amazing offers! Don't miss out this year — save 15% off!
+- [Complete Guide to Healthy Eating & Nutrition | Global Healing](https://globalhealing.com/pages/diet-nutrition-guide)
+  Embrace wellness with our Complete Guide to a Healthier Diet. Learn balanced nutrition, healthy habits, and more. Transform with Global Healing.
+
+## Blog posts
+- [The Sweeter Side of Bitter Foods](https://globalhealing.com/blogs/education/the-sweeter-side-of-bitter-foods)
+  2026-12-17 | tags Category_Mind and Body>Stress
+- [How to Support GLP-1 Naturally with Food & Lifestyle](https://globalhealing.com/blogs/education/how-to-support-glp-1-naturally-with-food-lifestyle)
+  2026-12-17 | tags Category_Health>Whole Body Wellness>Endocrine and Hormone, Category_Nutrition>Foods>Healthy Foods, Category_Nutrition>Supplements
+- [How to Find the Best Natural GLP-1 Supplement](https://globalhealing.com/blogs/education/how-to-find-the-best-natural-glp-1-supplement)
+  2026-12-17 | tags Category_Health>Gut and Digestive Health>Gut Flora, Category_Mind and Body>Weight Loss, Category_Nutrition>Supplements
+- [What Does GLP-1 Do? Your Natural Fullness Hormone](https://globalhealing.com/blogs/education/what-does-glp-1-do)
+  Learn what GLP-1 does, how this gut hormone works after meals, and simple ways to support your body's natural fullness signals before you eat.
+  2026-12-16 | tags Category_Health>Whole Body Wellness>Endocrine and Hormone, Category_Mind and Body>Weight Loss, Category_Nutrition>Supplements
+- [NAC and Glutathione: Building Your Supplement Stack](https://globalhealing.com/blogs/education/nac-and-glutathione)
+  Discover how NAC and glutathione complement one another and how strategic supplement combinations can support your antioxidant defenses.
+  2026-12-14 | tags Category_Health>Whole Body Wellness>Immune System, Category_Nutrition>Supplements, Category_Nutrition>Supplements>Antioxidants
+- [NAC vs. Glutathione: Comparing Antioxidant Benefits](https://globalhealing.com/blogs/education/nac-vs-glutathione)
+  Understand the differences between NAC vs. glutathione and discover how Global Healing’s advanced nutrient delivery can improve antioxidant absorption.
+  2026-12-11 | tags app-blog, Category_Nutrition>Supplements>Antioxidants
+- [When to Take NAC: Morning or Night, Dosage & Timing](https://globalhealing.com/blogs/education/when-to-take-nac-morning-or-night)
+  Explore when to take NAC, morning or night, and the differences between daily maintenance and high-potency NAC supplementation.
+  2026-12-11 | tags Category_Nutrition>Supplements>Antioxidants
+- [High-Dose NAC Benefits & Uses](https://globalhealing.com/blogs/education/what-are-the-wellness-benefits-of-n-acetylcysteine)
+  N-acetylcysteine is a modified form of the amino acid, cysteine. Learn how the body is able to utilize it in the production of antioxidants.
+  2026-12-11 | tags antioxidant, antioxidant supplement, antioxidants and health, app-blog-fallback, Category_Health>Whole Body Wellness, Category_Nutrition>Supplements>Antioxidants, free radicals
+- [The Surprising Way Sugar Affects Your Immune System](https://globalhealing.com/blogs/education/the-surprising-way-sugar-affects-your-immune-system)
+  Discover how elevated blood sugar can affect your immune defenses and how to support your health without giving up your favorite holiday treats.
+  2026-12-03 | tags Category_Health>Whole Body Wellness>Endocrine and Hormone, Category_Health>Whole Body Wellness>Immune System, Category_Nutrition>Foods>Foods to Avoid
+- [Glycation: How Sugar Changes Your Tissue Over Time](https://globalhealing.com/blogs/education/glycation-how-sugar-changes-your-tissue-over-time)
+  Excess sugar can affect the proteins that keep your tissues strong and flexible. Learn how glycation works and what you can do about it.
+  2026-11-25 | tags Category_Health>Whole Body Wellness>Cardiovascular Health, Category_Health>Whole Body Wellness>Hair and Skin, Category_Nutrition>Foods>Foods to Avoid
+- [The Holiday Sugar Trap](https://globalhealing.com/blogs/education/the-holiday-sugar-trap)
+  Learn what triggers sugar cravings, how excess sugar affects your health, and simple ways to maintain balance during the holidays.
+  2026-11-24 | tags Category_Mind and Body>Mental Wellness, Category_Mind and Body>Stress, Category_Nutrition>Foods>Foods to Avoid
+- [Why Practice Liver Care Beyond Detox?](https://globalhealing.com/blogs/education/why-practice-liver-care-beyond-detox)
+  Why wait for symptoms? Learn how to support your liver's natural functions and make liver care part of your everyday wellness routine.
+  2026-10-22 | tags Category_Cleansing>Liver Cleanse, Category_Health>Whole Body Wellness>Liver and Gallbladder
+- [Why Meal Timing Matters to Your Liver](https://globalhealing.com/blogs/education/why-meal-timing-matters-to-your-liver)
+  Your liver has its own biological clock. Learn how meal timing influences its rhythm and what you can do to keep it in sync.
+  2026-10-15 | tags Category_Cleansing>Liver Cleanse, Category_Health>Whole Body Wellness>Liver and Gallbladder, Category_Nutrition>Diet
+- [The Liver’s Hidden Role in Immune Health](https://globalhealing.com/blogs/education/the-livers-hidden-role-in-immune-health)
+  Explore the connection between liver health and immune function, from specialized immune cells to the important relationship between the gut and liver.
+  2026-10-02 | tags Category_Health>Gut and Digestive Health>Digestive Issues, Category_Health>Whole Body Wellness>Immune System, Category_Health>Whole Body Wellness>Liver and Gallbladder
+- [Your Liver Is the Most Underestimated Organ](https://globalhealing.com/blogs/education/your-liver-is-the-most-underestimated-organ)
+  The liver does more than detox. Discover the essential roles it plays throughout your body and why liver health deserves everyday attention.
+  2026-10-02 | tags Category_Health>Whole Body Wellness>Liver and Gallbladder
+- [Creatine Monohydrate vs. Creatine HCl: Why Your Body Needs Both](https://globalhealing.com/blogs/education/creatine-monohydrate-vs-creatine-hcl)
+  Learn how creatine monohydrate and HCl compare, what each form offers, and why combining both can support your mind and body.
+  2026-09-21 | tags Category_Health>Whole Body Wellness>Bones and Muscles, Category_Health>Whole Body Wellness>Energy, Category_Nutrition>Supplements
+- [How Creatine Supports Brain Energy, Focus, and Healthy Aging](https://globalhealing.com/blogs/education/how-creatine-supports-brain-energy-focus-and-healthy-aging)
+  Learn why micronized creatine monohydrate is worth considering for brain energy, everyday focus, and healthy aging.
+  2026-09-21 | tags Category_Health>Whole Body Wellness>Brain Health, Category_Health>Whole Body Wellness>Energy, Category_Nutrition>Supplements
+- [5 Benefits of MicroSomal® Glutathione: IV-Strength for Oral Delivery](https://globalhealing.com/blogs/education/5-benefits-of-microsomal-glutathione-iv-strength-for-oral-delivery)
+  2026-09-15 | tags Category_Health>Whole Body Wellness>Immune System, Category_Health>Whole Body Wellness>Liver and Gallbladder, Category_Nutrition>Supplements>Antioxidants
+- [What Makes One Supplement Better Than Another?](https://globalhealing.com/blogs/education/what-makes-one-supplement-better-than-another)
+  Two supplements can look nearly identical and still be very different. Read to discover what separates one from another.
+  2026-09-11 | tags Category_Nutrition>Supplements
+- [MicroSomal® vs. Liposomal Glutathione: The Next Generation of Bioavailability](https://globalhealing.com/blogs/education/microsomal-vs-liposomal-glutathione-the-next-generation-of-bioavailability)
+  2026-09-10 | tags Category_Nutrition>Supplements>Antioxidants
+- [Global Healing’s Obsession with Absorption & Bioavailability](https://globalhealing.com/blogs/education/global-healings-obsession-with-absorption-bioavailability)
+  See how Global Healing goes beyond quality ingredients to consider how nutrients are delivered, absorbed, and used by your body.
+  2026-09-03 | tags Category_Health>Whole Body Wellness, Category_Nutrition>Supplements
+- [What Makes a Highly Absorbable Supplement?](https://globalhealing.com/blogs/education/what-makes-a-highly-absorbable-supplement)
+  A highly absorbable supplement starts with the right formula. Learn what influences nutrient absorption and what to look for when you shop.
+  2026-08-26 | tags Category_Nutrition>Supplements
+- [How to Get the Most From Your Supplements](https://globalhealing.com/blogs/education/how-to-get-the-most-from-your-supplements)
+  Learn about five factors that can influence nutrient absorption and how to take supplements most effectively.
+  2026-08-20 | tags Category_Nutrition>Supplements
+- [Why Your Supplement Isn’t Working](https://globalhealing.com/blogs/education/why-your-supplement-isnt-working)
+  Taking supplements but not seeing results? Discover the real reasons some formulas work, and others don't.
+  2026-08-14 | tags Category_Nutrition>Supplements
+- [NAD+ Supplements For Cellular Energy: What To Look For And How Global Healing Delivers](https://globalhealing.com/blogs/education/nad-supplements-for-cellular-energy-what-to-look-for-and-how-global-healing-delivers)
+  2026-07-09 | tags Category_Health>Whole Body Wellness>Brain Health, Category_Health>Whole Body Wellness>Energy, Category_Nutrition>Supplements
+
+## Optional
+- [robots.txt](https://globalhealing.com/robots.txt)
+- [sitemap.xml](https://globalhealing.com/sitemap.xml){% endraw %}
