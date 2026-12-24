@@ -21,6 +21,13 @@
             "link": "https://globalhealing.com/products/natural-glp-1-supplement?utm_source=site&utm_medium=topbar&utm_campaign=glp-4&utm_content=preorder"
           }
         },
+        "announcement_7dRQwM": {
+          "type": "announcement",
+          "settings": {
+            "text": "It's Back! Organic Relief Serum Is Now Available",
+            "link": "shopify://products/relief-serum"
+          }
+        },
         "announcement_zDr4xD": {
           "type": "announcement",
           "settings": {
@@ -30,6 +37,7 @@
         },
         "announcement_GGCHez": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "📱 App Exclusive! FREE SHIPPING On All Orders",
             "link": "https://0vf059r6.tapc.art"
@@ -38,6 +46,7 @@
       },
       "block_order": [
         "announcement_jwwVnk",
+        "announcement_7dRQwM",
         "announcement_zDr4xD",
         "announcement_GGCHez"
       ],
