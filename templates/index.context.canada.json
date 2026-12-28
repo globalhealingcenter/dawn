@@ -22,6 +22,7 @@
             "banner_1_mobile_image": "shopify://shop_images/040926-veritree-homepage-banner-mobile.jpg",
             "banner_1_url": "https://globalhealing.com/pages/veritree",
             "banner_1_visible": true,
+            "banner_1_order": 1,
             "banner_2_desktop_image": null,
             "banner_2_mobile_image": null,
             "banner_2_url": "shopify://collections/canadian-products",
@@ -30,8 +31,7 @@
             "banner_3_desktop_image": "shopify://shop_images/2026-bfcm-cm-desktop-banner-ukca.jpg",
             "banner_3_mobile_image": "shopify://shop_images/2026-bfcm-cm-mobile-banner-ukca.jpg",
             "banner_3_url": "shopify://collections/canadian-products",
-            "banner_3_visible": false,
-            "banner_1_order": 1
+            "banner_3_visible": false
           }
         },
         "1b1d3708-6d8e-44dd-bfbf-107ddf5326ed": {
@@ -42,7 +42,15 @@
           "disabled": true,
           "settings": {}
         },
+        "rebuy_personalization_engine_rebuy_widget_CadKRH": {
+          "disabled": true,
+          "settings": {}
+        },
         "oxy_powder_hero_Ee7FXg": {
+          "disabled": true,
+          "settings": {}
+        },
+        "tolstoy_shoppable_video_quiz_carousel_block_MdY3Ji": {
           "disabled": true,
           "settings": {}
         }
