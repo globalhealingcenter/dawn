@@ -1426,6 +1426,18 @@
     ]
   },
   {
+    "name": "Age verification notice",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_av_verify_notice",
+        "label": "Show notice",
+        "info": "Shows the California 18+ notice below Add to cart and on cart line items for products tagged AV_Verify.",
+        "default": false
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.cart.name",
     "settings": [
       {
