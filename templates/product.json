@@ -64,6 +64,10 @@
           "type": "shopify://apps/yotpo-loyalty-rewards/blocks/product-points-module-app-block/2f9660df-5018-4e02-9868-ee1fb88d6ccd",
           "settings": {}
         },
+        "av_verify_notice_ieGPct": {
+          "type": "av_verify_notice",
+          "settings": {}
+        },
         "price": {
           "type": "price",
           "disabled": true,
@@ -173,6 +177,7 @@
         "info_tabs_v2_i7fnbq",
         "variant_picker",
         "yotpo_loyalty_rewards_product_points_module_app_block_JQwTzK",
+        "av_verify_notice_ieGPct",
         "price",
         "custom_liquid_TxJtfK",
         "custom_liquid_cFDQaa",
