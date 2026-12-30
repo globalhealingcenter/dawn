@@ -74,6 +74,10 @@
           "settings": {
             "custom_liquid": "{% render 'gh-product-supplement-facts', product: product, type: 'mobile', render_modal: true %}"
           }
+        },
+        "av_verify_notice_X86fDT": {
+          "type": "av_verify_notice",
+          "settings": {}
         }
       },
       "block_order": [
@@ -85,7 +89,8 @@
         "buy_buttons",
         "gh_out_of_stock_form_f4Aq77",
         "custom_liquid_mUJYKW",
-        "fd07f90a-d072-4889-9f15-50599ae59cfd"
+        "fd07f90a-d072-4889-9f15-50599ae59cfd",
+        "av_verify_notice_X86fDT"
       ],
       "custom_css": [],
       "settings": {
