@@ -50,6 +50,10 @@
           "type": "price",
           "settings": {}
         },
+        "av_verify_notice_mpgDi8": {
+          "type": "av_verify_notice",
+          "settings": {}
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -91,6 +95,7 @@
         "e142f8f9-de0e-4693-8e61-18c1d705b427",
         "info_tabs_v2_m66KHU",
         "price",
+        "av_verify_notice_mpgDi8",
         "variant_picker",
         "buy_buttons",
         "info_accordions_CMnRB8",
