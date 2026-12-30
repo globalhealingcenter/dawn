@@ -133,12 +133,48 @@
         data-url="{{ product.url }}"
         class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
       >
-        {%- assign product_form_id = 'product-form-' | append: section.id -%}
+        {%- liquid
+          assign product_form_id = 'product-form-' | append: section.id
+          assign is_preorder_product = false
+          if template.suffix == 'pre-order' or template.suffix == 'preorder-signup'
+            assign is_preorder_product = true
+          else
+            for tag in product.tags
+              assign normalized_tag = tag | downcase | strip
+              if normalized_tag == 'preorder' or normalized_tag == 'pre-order'
+                assign is_preorder_product = true
+                break
+              endif
+            endfor
+          endif
+
+          unless is_preorder_product
+            assign preorder_variant_ids = shop.metafields.restockrocket_production.preorder_variant_ids.value
+            if preorder_variant_ids != blank
+              assign current_variant_id = product.selected_or_first_available_variant.id
+              assign current_variant_id_str = current_variant_id | append: ''
+              if preorder_variant_ids contains current_variant_id or preorder_variant_ids contains current_variant_id_str
+                assign is_preorder_product = true
+              endif
+            endif
+          endunless
+        -%}
 
         {%- for block in section.blocks -%}
           {%- case block.type -%}
             {%- when '@app' -%}
-              {% render block %}
+              {%- liquid
+                assign hide_app_block = false
+                if is_preorder_product
+                  assign block_id_lc = block.id | downcase
+                  if block_id_lc contains 'abra_promotions' or block_id_lc contains 'ordergroove_subscriptions'
+                    assign hide_app_block = true
+                  endif
+                endif
+              -%}
+              {%- unless hide_app_block -%}
+                {% render block %}
+              {%- endunless -%}
             {%- when 'text' -%}
               <p
                 class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
