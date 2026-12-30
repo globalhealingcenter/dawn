@@ -273,7 +273,16 @@
                 </div>
               </div>
 
-             
+              {% endraw %}{%- if settings.show_av_verify_notice -%}{% raw %}
+              <!-- AV_Verify age notice (GHG-204). Rebuy may give tags as an array or a comma-separated string. -->
+              <p
+                class="av-verify-notice"
+                style="margin: 0.6rem 0; font-size: 1.2rem; line-height: 1.4;"
+                v-if="item.product && item.product.tags && (Array.isArray(item.product.tags) ? item.product.tags : String(item.product.tags).split(',')).map(function (t) { return String(t).trim(); }).indexOf('AV_Verify') !== -1"
+              >
+                You must be 18 or older to purchase this product in California. Orders shipping to California are age-verified at checkout.
+              </p>
+              {% endraw %}{%- endif -%}{% raw %}
 
               <div class="rebuy-cart__flyout-item-quantity">
                 <div

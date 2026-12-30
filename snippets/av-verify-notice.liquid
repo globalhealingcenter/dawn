@@ -1,0 +1,10 @@
+{%- comment -%}
+  Age notice for AV_Verify-tagged products (GHG-204).
+  Hidden until Theme settings > Age verification notice > "Show notice" is on.
+  Accepts: product (product object)
+{%- endcomment -%}
+{%- if settings.show_av_verify_notice and product.tags contains 'AV_Verify' -%}
+  <p class="av-verify-notice" style="margin: 0.8rem 0 0; font-size: 1.3rem; line-height: 1.4;">
+    You must be 18 or older to purchase this product in California. Orders shipping to California are age-verified at checkout.
+  </p>
+{%- endif -%}
