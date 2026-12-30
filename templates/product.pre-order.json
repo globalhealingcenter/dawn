@@ -46,10 +46,6 @@
             "picker_type": "button"
           }
         },
-        "av_verify_notice_fXKLXF": {
-          "type": "av_verify_notice",
-          "settings": {}
-        },
         "9367b6f8-f376-428c-bdb1-c215da684ae8": {
           "type": "custom_liquid",
           "settings": {
@@ -72,7 +68,6 @@
         "price",
         "e142f8f9-de0e-4693-8e61-18c1d705b427",
         "variant_picker",
-        "av_verify_notice_fXKLXF",
         "9367b6f8-f376-428c-bdb1-c215da684ae8",
         "gh_out_of_stock_form_bCNL4b"
       ],
