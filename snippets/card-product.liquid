@@ -253,6 +253,19 @@
                   <span class="caption">{{ 'products.product.volume_pricing.note' | t }}</span>
               </div>
             {%- endif -%}
+            {%- comment -%}
+              AV_Verify CA footnote (GHG-204): only on the /collections/forever-active grid.
+              template.name check keeps it off product pages reached via /collections/forever-active/products/...
+            {%- endcomment -%}
+            {%- if settings.show_av_verify_notice
+              and template.name == 'collection'
+              and collection.handle == 'forever-active'
+              and card_product.tags contains 'AV_Verify'
+            -%}
+              <p class="av-verify-notice caption" style="margin: 0.6rem 0 0; font-size: 1.2rem; line-height: 1.4;">
+                You must be 18 or older to purchase this product in CA.
+              </p>
+            {%- endif -%}
           </div>
         </div>
         {%- if show_quick_add -%}
