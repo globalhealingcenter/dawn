@@ -64,10 +64,6 @@
           "type": "shopify://apps/yotpo-loyalty-rewards/blocks/product-points-module-app-block/2f9660df-5018-4e02-9868-ee1fb88d6ccd",
           "settings": {}
         },
-        "av_verify_notice_ieGPct": {
-          "type": "av_verify_notice",
-          "settings": {}
-        },
         "price": {
           "type": "price",
           "disabled": true,
@@ -84,6 +80,10 @@
           "settings": {
             "custom_liquid": "{% if product.handle == 'nad' %}\n  <p>Earn 2x Live Healthy Rewards points on NAD+ purchases for a limited time!</p>\n{% endif %}"
           }
+        },
+        "av_verify_notice_ieGPct": {
+          "type": "av_verify_notice",
+          "settings": {}
         },
         "custom_liquid_bPkrra": {
           "type": "custom_liquid",
@@ -177,10 +177,10 @@
         "info_tabs_v2_i7fnbq",
         "variant_picker",
         "yotpo_loyalty_rewards_product_points_module_app_block_JQwTzK",
-        "av_verify_notice_ieGPct",
         "price",
         "custom_liquid_TxJtfK",
         "custom_liquid_cFDQaa",
+        "av_verify_notice_ieGPct",
         "custom_liquid_bPkrra",
         "ordergroove_subscriptions_pdp_offer_block_wtWwxz",
         "14bad82e-ab8f-4993-9000-6f5588d43ebf",
