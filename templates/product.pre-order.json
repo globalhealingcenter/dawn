@@ -60,6 +60,10 @@
             "success_message": "<p>Success! You'll be receiving launch notifications.</p>",
             "force_show": true
           }
+        },
+        "av_verify_notice_yRGaMW": {
+          "type": "av_verify_notice",
+          "settings": {}
         }
       },
       "block_order": [
@@ -69,7 +73,8 @@
         "e142f8f9-de0e-4693-8e61-18c1d705b427",
         "variant_picker",
         "9367b6f8-f376-428c-bdb1-c215da684ae8",
-        "gh_out_of_stock_form_bCNL4b"
+        "gh_out_of_stock_form_bCNL4b",
+        "av_verify_notice_yRGaMW"
       ],
       "custom_css": [],
       "settings": {
