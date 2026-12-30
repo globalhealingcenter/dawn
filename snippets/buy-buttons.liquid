@@ -82,14 +82,14 @@
               disabled
             {% endif %}
           >
-            <span class='add-to-cart-default-text'>
+            <span class="add-to-cart-default-text">
               {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
                 {{ 'products.product.add_to_cart' | t }}
               {%- endif -%}
             </span>
-            <span class='add-to-cart-subscribe-text'>
+            <span class="add-to-cart-subscribe-text">
               {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
@@ -112,14 +112,11 @@
             {{ form | payment_button }}
           {%- endif -%}
         </div>
-        {%- render 'av-verify-notice', product: product -%}
 
         {% if template.suffix == 'preorder-signup' %}
           <button class="button button--full-width disabled preorder-signup-out-of-stock-button">Out of Stock</button>
         {% endif %}
       {%- endform -%}
-      
-      
     </product-form>
 
   {%- else -%}
