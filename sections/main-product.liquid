@@ -309,6 +309,13 @@
                 {% render 'clinical-choice' %}
               </div>
 
+            {%- when 'av_verify_notice' -%}
+              {%- if settings.show_av_verify_notice and product.tags contains 'AV_Verify' -%}
+                <div class="product__av-verify-notice" {{ block.shopify_attributes }}>
+                  {%- render 'av-verify-notice', product: product -%}
+                </div>
+              {%- endif -%}
+
             {%- when 'info_tabs' -%}
               {% unless has_accordion_v2 %}
                 {% render 'gh-block-product-tabs', block: block, product: product %}
@@ -998,6 +1005,17 @@
       "type": "clinical_choice",
       "name": "Clinical Choice Badge",
       "limit": 1
+    },
+    {
+      "type": "av_verify_notice",
+      "name": "Age verification notice",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Displays the California 18+ notice for products tagged AV_Verify when \"Show notice\" is enabled in Theme settings > Age verification notice."
+        }
+      ]
     },
     {
       "type": "info_tabs_v2",

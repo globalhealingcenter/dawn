@@ -37,9 +37,7 @@
         "e142f8f9-de0e-4693-8e61-18c1d705b427": {
           "type": "info_tabs",
           "settings": {
-            "tab_1_title": "About",
-            "tab_2_title": "Who It's For",
-            "tab_3_title": "Suggested Use"
+            "tab_1_title": "About"
           }
         },
         "variant_picker": {
